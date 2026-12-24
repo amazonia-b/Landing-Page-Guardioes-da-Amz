@@ -33,6 +33,7 @@ export default function Hero() {
         <motion.p {...fade(0.4)} className="mt-7 max-w-2xl text-lg text-white/85 sm:text-xl">Educação, cultura e inovação para formar jovens protagonistas da Amazônia.</motion.p>
         <motion.div {...fade(0.55)} className="mt-10 flex flex-wrap gap-4">
           <a href="#impacto" className="group inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 font-bold text-forest transition hover:scale-105">Conheça nosso impacto <Icon name="arrow" className="h-5 w-5 transition group-hover:translate-x-1" /></a>
+          <a href="#melhores-momentos" className="inline-flex items-center gap-2 rounded-full border-2 border-white/60 px-7 py-4 font-bold transition hover:bg-white hover:text-forest"><Icon name="play" className="h-4 w-4" />Melhores momentos</a>
           <a href="#parceiro" className="rounded-full border-2 border-white/60 px-7 py-4 font-bold transition hover:bg-white hover:text-forest">Seja parceiro</a>
         </motion.div>
         <motion.p {...fade(0.7)} className="mt-12 text-sm text-white/70">Uma feira. Diferentes experiências. Um propósito. · Educação sustentável · Cultura amazônica · Protagonismo juvenil</motion.p>
