@@ -112,11 +112,12 @@ export const GALLERY: { id: string; title: string; year: 2025 | 2026; kind: "Ofi
   ...GALLERY_2025.map((g) => ({ ...g, year: 2025 as const, kind: g.kind as "Oficinas" | "Teatro" | "Educadores" | "Legado" })),
 ];
 
-export const TESTIMONIALS: { quote: string; author: string; role: string }[] = [
-  // Substituir por falas AUTORIZADAS do acervo (pastas "Depoimentos"). Não publicar sem autorização.
-  { quote: "Depoimento autorizado será inserido aqui.", author: "Nome", role: "Estudante · Edição" },
-  { quote: "Depoimento autorizado será inserido aqui.", author: "Nome", role: "Educador(a) · Edição" },
-  { quote: "Depoimento autorizado será inserido aqui.", author: "Nome", role: "Parceiro · Edição" },
+// Depoimentos em vídeo (public/media/depoimentos). Legendas genéricas: conferir nomes/autorização de imagem com a Comunicação.
+export const TESTIMONIALS: { id: string; who: string; edition: string; sponsor: "BIC" | "Valgroup"; video: string; poster: string }[] = [
+  { id: "v1", who: "Estudante", edition: "Valgroup 2026", sponsor: "Valgroup", video: "/media/depoimentos/dep-valgroup-1.mp4", poster: "/media/depoimentos/dep-valgroup-1.webp" },
+  { id: "v2", who: "Oficina de culinária sustentável", edition: "Valgroup 2026", sponsor: "Valgroup", video: "/media/depoimentos/dep-valgroup-2.mp4", poster: "/media/depoimentos/dep-valgroup-2.webp" },
+  { id: "b1", who: "Oficina de culinária sustentável", edition: "BIC 2026", sponsor: "BIC", video: "/media/depoimentos/dep-bic-1.mp4", poster: "/media/depoimentos/dep-bic-1.webp" },
+  { id: "b2", who: "Oficina de culinária sustentável", edition: "BIC 2026", sponsor: "BIC", video: "/media/depoimentos/dep-bic-2.mp4", poster: "/media/depoimentos/dep-bic-2.webp" },
 ];
 
 export const WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP ?? ""; // ex.: 5592999999999

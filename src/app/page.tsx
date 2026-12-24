@@ -1,4 +1,4 @@
-import { GLOBAL_STATS, REFERENCES, SDGS, STATIONS, STATIONS_2027, MUNICIPALITIES } from "@/data/content";
+import { GLOBAL_STATS, REFERENCES, SDGS, STATIONS, STATIONS_2027, MUNICIPALITIES, TESTIMONIALS } from "@/data/content";
 import { getEditions } from "@/lib/data";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
@@ -170,6 +170,20 @@ export default async function Home() {
                   </article>
                 </Reveal>
               ))}
+            </div>
+            <div className="mt-14">
+              <h3 className="text-2xl font-bold text-forest">Depoimentos</h3>
+              <p className="mt-1 text-ink/70">Quem viveu a feira conta como foi.</p>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {TESTIMONIALS.map((t, i) => (
+                  <Reveal key={t.id} delay={i * 0.08}>
+                    <VideoModal src={t.video} title={`Depoimento — ${t.who} · ${t.edition}`} className="overflow-hidden rounded-3xl bg-forest text-white">
+                      <Photo src={t.poster} label={`Depoimento — ${t.edition}`} caption={false} tone={i} className="aspect-video w-full transition duration-500 group-hover:scale-105" />
+                      <div className="p-4"><p className="text-xs font-bold uppercase tracking-widest text-sun">{t.edition}</p><p className="mt-1 font-semibold leading-snug">{t.who}</p></div>
+                    </VideoModal>
+                  </Reveal>
+                ))}
+              </div>
             </div>
             <p className="mt-6 text-sm text-ink/60">Realização: Amazônia B · Patrocínio 2025: TAG, BIC e Valgroup · Patrocínio 2026: BIC e Valgroup.</p>
           </Wrap>
