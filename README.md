@@ -87,7 +87,8 @@ Skip link, navegação por teclado, foco visível, `aria-*` em filtros/carrossel
 |---|---|---|
 | Fotos (WebP, 1600 px, ~150 KB) | `public/media/photos/` | Referenciadas em `src/data/media.ts`; só entram no projeto as que o site usa |
 | Hero (16 s, sem áudio) | `public/media/hero.mp4` | Se faltar, a foto estática assume |
-| Vídeos das estações (720p vertical) | `public/media/video/` | Abrem em janela (`VideoModal`) e só carregam ao clicar |
+| Fotos curadas pelo cliente (22) | `public/media/curadoria/` | Fotos aprovadas por destino (ODS, compostagem, teatro, parceiros…); substituem as com estudantes sentados no chão |
+| Ícones oficiais dos ODS 4, 8, 12, 13, 15, 17 | `public/media/ods/` | Pictogramas oficiais da ONU (brasil.un.org) sobre a cor oficial de cada objetivo |
 | Vídeos finais por edição (1080p) | **Supabase Storage**, bucket público `gda-media/video/` | URL via `storageUrl()` em `src/data/media.ts` |
 
 Os originais (zips do Drive, HEIC, 4K) **não** ficam no repositório: ficam fora do projeto e são otimizados antes (fotos → WebP; vídeos → H.264 com `ffmpeg`, `+faststart`). Fotos do iPhone vêm em HEIC dentro de arquivos `.png`; converta com `heic-convert` antes do `sharp`.

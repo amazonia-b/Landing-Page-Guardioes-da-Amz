@@ -1,13 +1,16 @@
 // Gerado a partir das fotos otimizadas em public/media/photos (acervo "Melhores fotos 2026").
 export const MEDIA = {
-  "hero": "/media/photos/geral-2026-46.webp",
-  "panorama": "/media/photos/geral-2026-18.webp",
-  "ods": "/media/photos/geral-2026-06.webp",
-  "compost": "/media/photos/geral-2026-35.webp",
-  "craft": "/media/photos/geral-2026-48.webp",
-  "cook": "/media/photos/valgroup-2026-52.webp",
-  "teatro": "/media/photos/geral-2026-24.webp",
-  "mind": "/media/photos/geral-2026-08.webp",
+  "hero": "/media/curadoria/c09.webp",
+  "panorama": "/media/curadoria/c10.webp",
+  "ods": "/media/curadoria/c02.webp",
+  "compost": "/media/curadoria/c19.webp",
+  "craft": "/media/curadoria/c17.webp",
+  "cook": "/media/curadoria/c16.webp",
+  "teatro": "/media/curadoria/c07.webp",
+  "mind": "/media/curadoria/c04.webp",
+  "parceiroBic": "/media/curadoria/c11.webp",
+  "parceiroValgroup": "/media/curadoria/c14.webp",
+  "parceiroTag": "/media/photos/tag-2025-04.webp",
   "edu": "/media/photos/geral-2026-37.webp"
 } as const;
 
@@ -34,7 +37,7 @@ export const GALLERY_2026 = [
     "id": "g4",
     "title": "Jogo dos ODS",
     "kind": "Oficinas",
-    "src": "/media/photos/geral-2026-06.webp"
+    "src": "/media/curadoria/c03.webp"
   },
   {
     "id": "g5",
@@ -82,12 +85,18 @@ export const GALLERY_2026 = [
     "id": "g12",
     "title": "Feira em Parintins",
     "kind": "Legado",
-    "src": "/media/photos/geral-2026-46.webp"
-  }
+    "src": "/media/curadoria/c13.webp"
+  },
+  { "id": "g13", "title": "Painel dos ODS em uso", "kind": "Oficinas", "src": "/media/curadoria/c01.webp" },
+  { "id": "g14", "title": "Dinâmica coletiva", "kind": "Oficinas", "src": "/media/curadoria/c05.webp" },
+  { "id": "g15", "title": "Oficina com a marca parceira", "kind": "Oficinas", "src": "/media/curadoria/c12.webp" },
+  { "id": "g16", "title": "Apresentação teatral", "kind": "Teatro", "src": "/media/curadoria/c08.webp" }
 ];
 
 // Vídeos pesados ficam no Supabase Storage (bucket público gda-media), servidos por CDN.
-export const storageUrl = (path: string) => `${process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""}/storage/v1/object/public/gda-media/${path}`;
+// URL pública do projeto (não é segredo). Fallback evita 404 quando a variável não está definida no build.
+const SUPABASE_PUBLIC_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://zjubswpbzuvsxhcbmlju.supabase.co";
+export const storageUrl = (path: string) => `${SUPABASE_PUBLIC_URL}/storage/v1/object/public/gda-media/${path}`;
 
 export const GALLERY_2025 = [
   {
@@ -158,9 +167,9 @@ export const GALLERY_2025 = [
   },
   {
     "id": "b2",
-    "title": "Teatro: Raízes Sustentáveis",
-    "kind": "Teatro",
-    "src": "/media/photos/bic-2025-37.webp"
+    "title": "Oficina de compostagem",
+    "kind": "Oficinas",
+    "src": "/media/curadoria/c21.webp"
   },
   {
     "id": "b3",
